@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, nodesep=0.22, ranksep=0.32, fontname="Liberation Sans", bgcolor="white", pad=0.1];
+  node  [shape=box, color="black", penwidth=0.9, fontname="Liberation Sans", fontsize=10.5, margin="0.10,0.06"];
+  edge  [color="black", penwidth=0.8, arrowsize=0.6];
+  subgraph cluster_f { label=""; color=white;
+    sen [label="Senatran\nfrota por UF e tipo\n(161 planilhas)"];
+    bcb [label="Banco Central\nSGS (5 séries)"];
+    met [label="Open-Meteo\nclima diário\n(27 capitais)"];
+  }
+  lim [label="Limpeza\nleitura, conferência\ndo mês, duplicatas"];
+  tra [label="Transformação\nemplacamentos, anomalias,\ndias úteis, índice z"];
+  mod [label="Modelagem\nS, δ, β, ρ, γ\nIPC e alocação gulosa"];
+  res [label="Resultados\nbacktest e\ndashboard Streamlit"];
+  sen -> lim; bcb -> lim; met -> lim; lim -> tra -> mod -> res;
+}
